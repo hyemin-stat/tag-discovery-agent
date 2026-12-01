@@ -1,0 +1,10 @@
+numpy
+pandas
+pyarrow
+scipy
+requests
+spacy
+# 선택: python -m tagevo.keybert_features (기준선 실행 경로에는 필요 없다)
+# keybert
+# 선택: Phoenix 로 LLM 호출 기록 보기 (PHOENIX_ENDPOINT)
+# arize-phoenix-otel
