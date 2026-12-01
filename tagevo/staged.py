@@ -35,9 +35,10 @@ from . import prompt_tools as T
 from . import tracing
 
 SKILL_MD = Path(__file__).parent / "skills" / "tag-prompt-evolution" / "SKILL.md"
-MAX_TOKENS = 12000           # 생각 + 출력. 정상 사례 분석은 5,000~8,200토큰 (staged6). 잘림의 원인은 상한이 아니라 정규식 제약이었다
-MAX_TOKENS_HYP = 32000       # 가설 단계는 입력(사례 분석 전부)이 커서 생각이 길다: 8000 에서 출력이 잘림 (2026-11-15)
+MAX_TOKENS = int(__import__("os").environ.get("TAG_LOCAL_MAX_TOKENS", 12000))           # 생각 + 출력. 정상 사례 분석은 5,000~8,200토큰 (staged6). 잘림의 원인은 상한이 아니라 정규식 제약이었다
+MAX_TOKENS_HYP = int(__import__("os").environ.get("TAG_LOCAL_MAX_TOKENS_HYP", 32000))       # 가설 단계는 입력(사례 분석 전부)이 커서 생각이 길다: 8000 에서 출력이 잘림 (2026-11-15)
 #   2026-11-16: 16000 에서도 잘림(영화 지식 허용 계열 1바퀴, 가설 49개 → 전략 15개, 생각 5만 자 + 출력 1만 자). 원래 계열 1바퀴도 15,860 으로 한도 직전이었다. 서버 문맥 262k
+# 생각이 긴 모델은 위 두 한도에서 출력이 잘린다 (finish_reason=length → 가설 0개). 환경 변수 TAG_LOCAL_MAX_TOKENS·TAG_LOCAL_MAX_TOKENS_HYP 로 올린다
 TEMPERATURE = 0.6
 WORKERS = 6                  # 공유 vLLM: 동시 요청 8개 이하
 MECHANISMS = ["latent_semantic_attribute", "preference_bridging_attribute", "discriminative_attribute", "extraction_refinement"]

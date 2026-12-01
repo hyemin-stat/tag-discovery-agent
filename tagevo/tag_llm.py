@@ -30,7 +30,7 @@ LLM_MODEL = os.environ.get("TAG_LLM_MODEL", "Qwen/Qwen3.8-27B-FP8")      # vLLM 
 BATCH, WORKERS, TOK_PER_ITEM, MAX_TRY = 10, 8, 150, 3
 # 2026-11-15: tag 생성만 외부 모델로 돌릴 때 (미니 평가를 빨리 하려고). 예: TAG_LLM_BACKEND=openai:gpt-6-luna
 #   모델이 다르면 같은 프롬프트라도 tag 가 달라지므로 prompt_id 에 모델 이름을 섞어 캐시·점수를 따로 둔다 (Qwen 결과와 비교하지 않는다).
-LOCAL_URL, LOCAL_MODEL = LLM_URL, LLM_MODEL          # 분석·후보 작성(staged.py)은 tag 생성 backend 와 무관하게 로컬 Qwen 을 쓴다
+LOCAL_URL, LOCAL_MODEL = LLM_URL, os.environ.get("TAG_LOCAL_MODEL", LLM_MODEL)          # TAG_LOCAL_MODEL: 분석 모델만 따로 정할 때. 분석·후보 작성(staged.py)은 tag 생성 backend 와 무관하게 로컬 Qwen 을 쓴다
 BACKEND = os.environ.get("TAG_LLM_BACKEND", "")
 if BACKEND.startswith("openai:"):
     LLM_URL, LLM_MODEL, WORKERS = "https://api.openai.com/v1/chat/completions", BACKEND.split(":", 1)[1], int(os.environ.get("TAG_LLM_WORKERS", 32))

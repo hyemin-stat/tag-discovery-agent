@@ -49,6 +49,8 @@ cp .env.example .env    # 서버 주소와 key 를 채운다
 - OpenAI 호환 chat completions 서버. 실험에서는 vLLM에 Qwen 계열 모델을 올려 썼습니다. thinking과 `json_schema` 응답 형식을 지원해야 합니다.
 - OpenAI 호환 임베딩 서버. 모델 이름은 `Qwen/Qwen3-Embedding-0.6B`로 고정돼 있습니다.
 
+분석 모델을 tag 생성 모델과 따로 정하려면 `TAG_LOCAL_MODEL`을 씁니다. 생각이 긴 모델은 기본 출력 한도에서 답이 잘려 가설이 하나도 안 나올 수 있으니, 그때는 `TAG_LOCAL_MAX_TOKENS`와 `TAG_LOCAL_MAX_TOKENS_HYP`를 올립니다(예: 32000, 48000).
+
 tag 생성만 OpenAI 모델로 돌리려면 `TAG_LLM_BACKEND=openai:<모델>`과 `OPENAI_API_KEY`를 넣습니다. 이때는 `prompt_id`에 모델 이름이 섞여 캐시와 점수가 따로 쌓입니다.
 
 ## 실행
@@ -60,6 +62,7 @@ python scripts/prepare_hm.py <CSV 폴더>            # ./data/hm 에 parquet 2�
 python -m tagevo.feature_baseline_v1               # 기준선 features
 python scripts/setup_sets.py                       # 분할과 평가 집합 (LLM 호출 없음)
 python scripts/run_loop.py myrun 2                 # v0 프롬프트에서 2바퀴
+# 빨리 끝까지 돌려 보기: python scripts/run_loop.py smoke 1 --n-cases 3 --mini-max 2
 python scripts/overall_metrics.py best=<prompt_id> # 고정 평가의 AUC·MRR·Hit·Recall·NDCG
 python scripts/temporal.py 1500 best=<prompt_id>   # 시간 분할 test (신상품 포함)
 ```
