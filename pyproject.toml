@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tag-discovery-agent"
+version = "0.1.0"
+description = "Discovering task-relevant semantic item features (tags) through recommendation failure analysis and performance feedback"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.1,<2.5",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "requests",
+    "spacy",
+    "langchain>=1.3",
+    "langgraph>=1.2",
+    "langchain-openai>=1.6",
+]
+
+[project.optional-dependencies]
+phoenix = ["arize-phoenix-otel", "openinference-instrumentation-langchain"]
+
+[tool.setuptools]
+packages = ["tag_discovery_agent"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+tag_discovery_agent = ["skills/**/*.md"]

@@ -1,0 +1,37 @@
+name: Python checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install --no-deps -e .
+          python -m pip install build
+      - name: Offline regression and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Build wheel and source distribution
+        run: python -m build
+      - name: Check installed wheel resources
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          cd "${RUNNER_TEMP}"
+          python -c "from importlib.resources import files; from tag_discovery_agent import agent, storage; root = files('tag_discovery_agent'); assert (root / 'skills/tag-discovery-orchestration/SKILL.md').is_file(); assert (root / 'skills/tag-discovery-agent/SKILL.md').is_file()"

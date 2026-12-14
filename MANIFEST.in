@@ -1,0 +1,3 @@
+include requirements.txt .env.example
+include scripts/*.py
+prune scripts/.ipynb_checkpoints
